@@ -55,45 +55,43 @@ Cuando la temperatura está por debajo del límite, el ventilador permanece apag
 
 Además, si la temperatura alcanza un nivel demasiado alto, el buzzer puede emitir una alerta.
 
----
+--
 
-# 🪰 2. DETECTOR DE MOSCAS
+# 🪨 2. DETECTOR DE HUMO
 
 ## Descripción del proyecto
 
-Este proyecto consiste en un sistema experimental capaz de detectar el movimiento de una mosca utilizando sensores.
+El detector de humo es un sistema diseñado para detectar la presencia de humo en un lugar determinado, como una sala, laboratorio o bodega.
 
-Arduino recibe la información proporcionada por los sensores y procesa la señal para determinar si existe movimiento en la zona de detección.
-
-Cuando se detecta movimiento, el sistema puede activar indicadores como un LED, un buzzer y un actuador.
+El sistema utiliza un **sensor de humo MQ-2**, que permite detectar humo y algunos gases presentes en el ambiente. Arduino recibe la información del sensor y determina si el nivel de humo supera un límite establecido cuando supera el limite establecido manda una señal al telefono 
 
 ## Objetivo
 
-Desarrollar un sistema de detección automática utilizando sensores y Arduino.
+Crear un sistema capaz de detectar humo y generar una alerta automáticamente para ayudar a prevenir situaciones de riesgo.
 
 ## Componentes
 
 * Arduino UNO.
-* Sensor infrarrojo.
-* Sensor de movimiento.
-* Láser de baja potencia como indicador.
-* LED.
+* Sensor de humo MQ-2.
 * Buzzer.
-* Pantalla LCD.
-* Botón.
+* LED rojo.
+* LED verde.
 * Resistencias.
 * Protoboard.
 * Cables.
-
+* ESP32
+  
 ## Funcionamiento
 
-Los sensores permanecen monitoreando el área. Cuando detectan movimiento, envían una señal a Arduino.
+El sensor MQ-2 permanece monitoreando constantemente el ambiente.
 
-Arduino procesa esta señal y activa los indicadores correspondientes. La pantalla LCD puede mostrar el estado del sistema y el buzzer puede emitir una alerta.
+Cuando el nivel de humo supera el límite establecido, el sensor envía una señal a Arduino. Arduino procesa esta información y activa el buzzer y el LED rojo para indicar que existe una posible presencia de humo.
 
-El láser se considera únicamente como un **indicador de detección de baja potencia**, evitando utilizarlo para causar daño a personas o animales.
+La pantalla LCD muestra el mensaje **"Humo detectado"**.
 
----
+Cuando el nivel de humo vuelve a la normalidad, el buzzer se apaga, el LED rojo se apaga y se enciende el LED verde, indicando que el sistema está funcionando normalmente.
+
+El botón puede utilizarse para realizar un reinicio o activar/desactivar el sistema.
 
 # 🌸 3. AROMATIZADOR AUTOMÁTICO
 
